@@ -45,6 +45,8 @@ def inline_plain(nodes) -> str:
             out.append(n["c"][1])
         elif t == "Link":
             out.append(inline_plain(n["c"][1]))
+        elif t == "Image":
+            out.append(inline_plain(n["c"][1]))
     return "".join(out)
 
 
@@ -74,6 +76,11 @@ def parse_blocks(blocks, out):
             text = inline_plain(inlines)
             out.append({"type": "header", "level": level, "text": text, "id": clean_id(text)})
         elif t == "Para":
+            if len(c) == 1 and c[0]["t"] == "Image":
+                img = c[0]["c"]
+                out.append({"type": "figure", "src": img[2][0], "alt": inline_plain(img[1])})
+                i += 1
+                continue
             text = inline_plain(c)
             is_caption = text.startswith("表 ") and all(
                 getattr(x, "get", lambda *_: None)("t") == "Strong" for x in c
@@ -314,6 +321,10 @@ def typ_blocks_with_inlines(blocks, slug_scope="") -> str:
         elif t == "code":
             lang = b["lang"] if b["lang"] in ("python", "text") else "text"
             parts.append(f"```{lang}\n{b['code']}\n```\n\n")
+        elif t == "figure":
+            src = b["src"]
+            alt = b["alt"]
+            parts.append(f"#book-figure({typ_str('../' + src)}, {typ_str(alt)})\n\n")
         elif t == "table":
             ncol = b["ncol"]
             head_cells = [f"[{typ_blocks_with_inlines(h, slug_scope).strip()}]" for h in b["headers"]]
@@ -445,7 +456,7 @@ def main():
     emit_typst_from_slices(slices)
     PDF_OUT.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(
-        [typst, "compile", "main.typ", str(PDF_OUT), "--pdf-standard", "1.7"],
+        [typst, "compile", "--root", "..", "main.typ", str(PDF_OUT), "--pdf-standard", "1.7"],
         cwd=str(TYP_DIR),
         check=True,
     )

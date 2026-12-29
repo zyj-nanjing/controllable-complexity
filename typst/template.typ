@@ -183,6 +183,15 @@
   v(0.4em)
 }
 
+#let book-figure(path, caption) = {
+  block(width: 100%, breakable: false, above: 1.1em, below: 1.0em)[
+    #set par(first-line-indent: 0pt)
+    #align(center)[
+      #image(path, width: 100%, alt: caption)
+    ]
+  ]
+}
+
 #let output-label(body) = {
   block(above: 0.2em, below: 0.25em, sticky: true)[
     #set par(first-line-indent: 0pt)

@@ -163,6 +163,7 @@
   (level: 1, text: "附录 C　样本索引", key: "toc-appendix-c"),
   (level: 3, text: "C.1　公开样本", key: "sec-lbl-appendix-cC1-8464358d"),
   (level: 3, text: "C.2　样本与方法", key: "sec-lbl-appendix-cC2-0bb80d87"),
+  (level: 3, text: "C.3　S 样本索引", key: "sec-lbl-appendix-cC3S-c45fd2da"),
   (level: 1, text: "附录 D　两张可填写的清单", key: "toc-appendix-d"),
   (level: 3, text: "D1　规格精度：三个问题定粗细", key: "sec-lbl-appendix-dD1-56bb2210"),
   (level: 3, text: "D2　门禁配置：五项勾选定组合", key: "sec-lbl-appendix-dD2-f2a84619"),

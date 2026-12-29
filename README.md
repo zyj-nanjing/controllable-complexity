@@ -4,7 +4,7 @@
 
 《可控的复杂性》是一本写给已经写过一些代码、并被“改不动”困扰过的工程师的书。全书不按工具或语言组织，而按“问题的形状”组织：从意图、规格与实现的缺口出发，讨论边界、接缝、时间与重算，再到门禁、交付、供应链与智能体协作，最后回到不可外包的取舍与品位。
 
-全书共五部二十一章、结语与致谢、四篇附录，约 8 万汉字。
+全书共五部二十一章、结语与致谢、四篇附录、23 幅概念图，约 7.9 万汉字。
 
 ## 全书结构
 
@@ -43,12 +43,12 @@
 
 - 附录 A　方法索引（全书方法触发索引；行业标准解法交叉对照）
 - 附录 B　可运行的练习（B1–B7 完整脚本；B8–B19 五分钟检查）
-- 附录 C　样本索引
+- 附录 C　样本索引（C.1 公开样本；C.2 样本与方法；C.3 S 样本索引）
 - 附录 D　两张可填写的清单
 
 ## 在线阅读与 PDF
 
-- 出版级 PDF：[pdf/controllable-complexity.pdf](pdf/controllable-complexity.pdf)（B5 开本 176×250 mm，169 页；宋体正文、奇偶页眉、三级点线目录与 PDF 书签，字体全部嵌入）
+- 出版级 PDF：[pdf/controllable-complexity.pdf](pdf/controllable-complexity.pdf)（B5 开本 176×250 mm，177 页；宋体正文、奇偶页眉、三级点线目录与 PDF 书签、23 幅概念图，字体全部嵌入）
 - 在线阅读器（随作者门户发布）：<https://www.superhubs.cn/book.html>
 
 ## 仓库内容
@@ -57,6 +57,7 @@
 
 ```text
 book.md                        书稿正文（Markdown 源，GFM）
+assets/figures/                23 幅概念图（1920px PNG）
 typst/template.typ             Typst 出版样式模板（B5、镜像页边距、页眉页脚、样本框、三线表）
 typst/main.typ                 由 book.md 生成的 Typst 正文源
 typst/toc-data.typ             目录条目与锚点数据
@@ -72,9 +73,9 @@ tools/build_pdf.py             由 book.md 重建 Typst 源并编译 PDF 的脚�
 # 从 book.md 重新生成 Typst 源并编译 PDF
 python3 tools/build_pdf.py
 
-# 或直接编译仓库中已生成的 Typst 源
+# 或直接编译仓库中已生成的 Typst 源（插图位于 ../assets/figures/，需 --root ..）
 cd typst
-typst compile main.typ ../pdf/controllable-complexity.pdf --pdf-standard 1.7
+typst compile --root .. main.typ ../pdf/controllable-complexity.pdf --pdf-standard 1.7
 ```
 
 ## License
