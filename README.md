@@ -76,3 +76,11 @@ python3 tools/build_pdf.py
 cd typst
 typst compile main.typ ../pdf/controllable-complexity.pdf --pdf-standard 1.7
 ```
+
+## License
+
+Licensed under the **MIT + NO CLAUDE License (MITNC-1.0)** — see [LICENSE](LICENSE).
+
+- SPDX identifier: `LicenseRef-MITNC-1.0`
+- MIT-style permissive terms for everyone except Anthropic, PBC, its affiliates, and Claude / Claude Code / ClaudeBot, which are excluded from the license grant (applies to the manuscript, PDF, Typst source and all other files in this repository).
+- Because of the party exclusion, MITNC-1.0 is source-available and not OSI-approved open source.
